@@ -124,9 +124,10 @@ function AsciiPortrait() {
       canvas.height = Math.round(height * pixelRatio);
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
-      fontSize = Math.max(
-        4,
-        Math.min(width / maxColumns / 0.62, height / portraitRows.length / 1.15, 16),
+      fontSize = Math.min(
+        width / maxColumns / 0.62,
+        height / portraitRows.length / 1.15,
+        16,
       );
       cellWidth = fontSize * 0.62;
       cellHeight = fontSize * 1.15;
@@ -190,16 +191,15 @@ function AsciiPortrait() {
           }
         }
 
-        glyph.velocityX +=
-          (forceX + (glyph.originX - glyph.x) * 0.13) * 0.22;
-        glyph.velocityY +=
-          (forceY + (glyph.originY - glyph.y) * 0.13) * 0.22;
+        glyph.velocityX += (forceX + (glyph.originX - glyph.x) * 0.13) * 0.22;
+        glyph.velocityY += (forceY + (glyph.originY - glyph.y) * 0.13) * 0.22;
         glyph.velocityX *= 0.72;
         glyph.velocityY *= 0.72;
         glyph.x += glyph.velocityX;
         glyph.y += glyph.velocityY;
 
-        const shimmer = 0.78 + 0.22 * Math.sin(glyph.originX * 0.012 + glyph.originY * 0.02);
+        const shimmer =
+          0.78 + 0.22 * Math.sin(glyph.originX * 0.012 + glyph.originY * 0.02);
         const shade = Math.floor(208 + shimmer * 47);
         context.fillStyle = `rgba(${shade}, ${shade}, ${shade}, ${0.62 + shimmer * 0.35})`;
         context.fillText(glyph.char, glyph.x, glyph.y);
@@ -225,7 +225,7 @@ function AsciiPortrait() {
   return (
     <div
       ref={wrapperRef}
-      className="relative aspect-square w-full max-w-md justify-self-center overflow-visible md:-translate-x-6 md:justify-self-start xl:-translate-x-10"
+      className="relative aspect-square w-60 max-w-full justify-self-center overflow-visible md:-translate-x-6 md:w-full md:max-w-md md:justify-self-start xl:-translate-x-10"
       role="img"
       aria-label="Interactive ASCII portrait; move the pointer over it to push the characters"
     >
@@ -246,6 +246,7 @@ export function App() {
     projects[0]!.title,
   );
   const [previewOpen, setPreviewOpen] = useState(false);
+  const projectSliderRef = useRef<HTMLDivElement>(null);
   const currentExperience = experience[activeExperience]!;
   const filteredProjects = projects.filter(
     (project) =>
@@ -254,8 +255,19 @@ export function App() {
   const currentProject =
     filteredProjects.find((project) => project.title === activeProjectTitle) ??
     filteredProjects[0]!;
-  const selectProject = (index: number) =>
-    setActiveProjectTitle(filteredProjects[index]!.title);
+  const selectProject = (index: number, scrollToSlider = false) => {
+    const project = filteredProjects[index];
+    if (!project) return;
+    setActiveProjectTitle(project.title);
+    if (scrollToSlider) {
+      projectSliderRef.current?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+        block: "start",
+      });
+    }
+  };
   const currentProjectIndex = Math.max(
     0,
     filteredProjects.findIndex(
@@ -383,20 +395,20 @@ export function App() {
         </div>
       </header>
 
-      <main id="main" className="mx-20">
+      <main id="main" className="md:mx-20">
         <section
-          className="relative mx-auto flex min-h-[calc(100svh-5rem)] w-full max-w-screen-2xl flex-col justify-start px-5 pb-12 pt-12 sm:px-8 md:pb-16 md:pt-16 xl:px-14 2xl:px-20"
+          className="relative mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-screen-2xl flex-col justify-start px-5 pb-8 pt-6 sm:px-8 md:pb-16 md:pt-16 xl:px-14 2xl:px-20"
           id="home"
           aria-labelledby="hero-title"
         >
-          <div className="mx-auto mt-1 grid w-full grid-cols-1 items-center gap-6 md:mt-4 md:max-w-7xl md:grid-cols-2 md:gap-12 xl:gap-24">
+          <div className="mx-auto mt-0 grid w-full grid-cols-1 items-center gap-3 md:mt-4 md:max-w-7xl md:grid-cols-2 md:gap-12 xl:gap-24">
             <AsciiPortrait />
             <div className="px-1 pb-2.5 md:px-0">
-              <p className="mb-4 font-mono text-xs tracking-[.12em] text-[#aaa] md:mb-6 md:text-xs">
+              <p className="mb-2 font-mono text-xs tracking-[.12em] text-[#aaa] md:mb-6 md:text-xs">
                 FULL-STACK DEVELOPER
               </p>
               <h1
-                className="mb-4 text-6xl sm:text-7xl font-semibold leading-none tracking-[-.075em] text-[#ececec] md:mb-6 md:text-7xl"
+                className="mb-2 text-4xl font-semibold leading-none tracking-[-.075em] text-[#ececec] sm:text-7xl md:mb-6 md:text-7xl"
                 id="hero-title"
               >
                 Hey, I’m <span className="text-[#a9a9a9]">Sakshi</span>
@@ -408,14 +420,14 @@ export function App() {
                 feel right.
               </p>
               <a
-                className="mt-6 inline-flex items-center gap-3 rounded-sm border border-[#999] px-3.5 py-3 text-xs text-[#eee] transition-colors hover:bg-[#eee] hover:text-[#050505] md:mt-8 md:px-4.5 md:py-3 md:text-sm"
+                className="mt-4 inline-flex items-center gap-3 rounded-sm border border-[#999] px-3.5 py-3 text-xs text-[#eee] transition-colors hover:bg-[#eee] hover:text-[#050505] md:mt-8 md:px-4.5 md:py-3 md:text-sm"
                 href={`mailto:${profile.email}`}
               >
                 <SocialIcon name="mail" /> Say hello
               </a>
             </div>
           </div>
-          <div className="absolute bottom-6 left-5 right-5 flex items-center gap-4 font-mono text-xs tracking-[.13em] text-[#6c6c6c] sm:left-8 sm:right-8 xl:left-14 xl:right-14 2xl:left-20 2xl:right-20">
+          <div className="absolute bottom-6 left-5 right-5 hidden items-center gap-4 font-mono text-xs tracking-[.13em] text-[#6c6c6c] md:flex sm:left-8 sm:right-8 xl:left-14 xl:right-14 2xl:left-20 2xl:right-20">
             <span>SCROLL TO EXPLORE</span>
             <span className="h-px w-12 bg-[#555]" />
             <span className="ml-auto">01 / 05</span>
@@ -591,9 +603,9 @@ export function App() {
             </div>
           </div>
 
-          <div className="flex justify-center items-center">
+          <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-start sm:justify-between">
             <div
-              className="mb-6 ml-0 mr-0 flex justify-center items-center flex-wrap gap-2 md:mb-8  md:mr-5 md:gap-3"
+              className="mb-2 grid w-full grid-cols-2 gap-2 sm:mb-8 sm:flex sm:w-auto sm:flex-wrap sm:justify-center sm:gap-3 md:mb-8 md:mr-5"
               role="group"
               aria-label="Filter projects"
             >
@@ -609,8 +621,8 @@ export function App() {
                   aria-pressed={activeProjectGroup === value}
                   className={
                     activeProjectGroup === value
-                      ? "min-h-10 cursor-pointer rounded-xs border border-[#f0f0f0] bg-[#f0f0f0] px-3 text-xs text-[#080808] md:min-h-12 md:px-5 md:text-xs"
-                      : "min-h-10 cursor-pointer rounded-xs border border-[#333] bg-[#171717] px-3 text-xs text-[#aaa] transition-colors hover:border-[#777] hover:text-[#f4f4f4] md:min-h-12 md:px-5 md:text-xs"
+                      ? "min-h-10 cursor-pointer whitespace-nowrap rounded-xs border border-[#f0f0f0] bg-[#f0f0f0] px-2 text-center text-xs text-[#080808] sm:px-3 md:min-h-12 md:px-5 md:text-xs"
+                      : "min-h-10 cursor-pointer whitespace-nowrap rounded-xs border border-[#333] bg-[#171717] px-2 text-center text-xs text-[#aaa] transition-colors hover:border-[#777] hover:text-[#f4f4f4] sm:px-3 md:min-h-12 md:px-5 md:text-xs"
                   }
                   onClick={() => {
                     setActiveProjectGroup(value!);
@@ -626,7 +638,7 @@ export function App() {
             </div>
 
             <a
-              className="mb-4 inline-flex items-center justify-center gap-1 whitespace-nowrap text-xs text-[#aaa] hover:text-white md:mb-8 md:gap-3 md:text-xs"
+              className="mb-4 inline-flex self-end items-center justify-center gap-1 whitespace-nowrap text-xs text-[#aaa] hover:text-white sm:mb-8 sm:self-center sm:gap-3 md:text-xs"
               href={profile.github}
               target="_blank"
               rel="noreferrer"
@@ -636,7 +648,8 @@ export function App() {
           </div>
 
           <div
-            className="overflow-hidden rounded-md border border-[#272727] bg-[#101010]"
+            ref={projectSliderRef}
+            className="scroll-mt-24 overflow-hidden rounded-md border border-[#272727] bg-[#101010]"
             aria-live="polite"
           >
             <div className="grid grid-cols-1 lg:grid-cols-2">
@@ -817,7 +830,7 @@ export function App() {
                 }
                 type="button"
                 key={project.title}
-                onClick={() => selectProject(index)}
+                onClick={() => selectProject(index, true)}
                 aria-pressed={project.title === currentProject.title}
               >
                 <span className="font-mono text-xs tracking-[.05em] text-[#777]">
