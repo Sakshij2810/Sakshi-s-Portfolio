@@ -17,6 +17,7 @@ export const projects: Project[] = [
     title: "Banquet First ERP",
     group: "addcomposites",
     category: "Enterprise · Addcomposites",
+    image: projectImages["Banquet First ERP"],
     description:
       "An ERP for leads, customers, bookings, payments, and business operations, with real-time communication and workflow automation.",
     stack: [
@@ -32,9 +33,19 @@ export const projects: Project[] = [
     githubHref: "https://github.com/Sakshij2810/addcomposites-work-overview",
   },
   {
+    title: "Addcomposites Website",
+    group: "addcomposites",
+    category: "Corporate · Addcomposites",
+    image: projectImages.Addcomposites,
+    description:
+      "A corporate website showcasing Addcomposites’ additive manufacturing equipment and lightweight structural component solutions.",
+    stack: [],
+  },
+  {
     title: "Addcomposites PM Tool",
     group: "addcomposites",
     category: "Enterprise · Addcomposites",
+    image: projectImages["Addcomposites PM Tool"],
     description:
       "An internal project management tool with AI-assisted task planning, Gantt timelines, work packages, and Google Workspace integrations.",
     stack: [
@@ -52,6 +63,7 @@ export const projects: Project[] = [
     title: "AddStack",
     group: "addcomposites",
     category: "Engineering · Addcomposites",
+    image: projectImages.AddStack,
     description:
       "Composite materials design software for laminate calculation, material management, 3D visualization, and failure analysis.",
     stack: [
@@ -68,6 +80,7 @@ export const projects: Project[] = [
     title: "Resin Flow Simulator",
     group: "addcomposites",
     category: "Engineering · Addcomposites",
+    image: projectImages["Resin Flow Simulator"],
     description:
       "A web simulator for composite manufacturing with 2D flow modeling, interactive visualization, project management, and learning content.",
     stack: [
@@ -84,6 +97,7 @@ export const projects: Project[] = [
     title: "Composite Rotor Design Suite",
     group: "addcomposites",
     category: "Engineering · Addcomposites",
+    image: projectImages["Composite Rotor Design Suite"],
     description:
       "A design suite for composite rotor engineering, combining structural analysis, material selection, 3D visualization, and optimization.",
     stack: ["React", "TypeScript", "Three.js", "Node.js", "PostgreSQL"],
@@ -92,6 +106,7 @@ export const projects: Project[] = [
     title: "CrossRoads Helpline",
     group: "addcomposites",
     category: "Social impact · Addcomposites",
+    image: projectImages["CrossRoads Helpline"],
     description:
       "A crisis support and case management platform with anonymous chat, counselor assignment, escalation workflows, and secure communication.",
     stack: ["React", "TypeScript", "Node.js", "PostgreSQL", "Socket.IO"],
@@ -100,6 +115,7 @@ export const projects: Project[] = [
     title: "Hotel Irada",
     group: "addcomposites",
     category: "Hospitality · Addcomposites",
+    image: projectImages["Hotel Irada"],
     description:
       "A hotel management platform pairing a premium booking experience with guest services and property management tools.",
     stack: ["React", "TypeScript", "Node.js", "PostgreSQL"],
@@ -108,6 +124,7 @@ export const projects: Project[] = [
     title: "Hotel BNB Management",
     group: "addcomposites",
     category: "Hospitality · Addcomposites",
+    image: projectImages["Hotel BNB Management"],
     description:
       "A management system for hotel and BnB operations, with a booking engine, guest CRM, room inventory, and analytics.",
     stack: ["React", "TypeScript", "Node.js", "MongoDB", "MUI"],
@@ -116,6 +133,7 @@ export const projects: Project[] = [
     title: "Rockworth Financial",
     group: "addcomposites",
     category: "Finance · Addcomposites",
+    image: projectImages["Rockworth Financial"],
     description:
       "A financial services platform for investment management, portfolio tracking, risk assessment, and reporting.",
     stack: ["React", "TypeScript", "Python", "PostgreSQL", "Chart.js"],
@@ -124,6 +142,7 @@ export const projects: Project[] = [
     title: "Recycle City Backoffice",
     group: "addcomposites",
     category: "Operations · Addcomposites",
+    image: projectImages["Recycle City Backoffice"],
     description:
       "A back-office dashboard for recycling operations, covering CRM, lead workflows, inventory, gate entries, and campaigns.",
     stack: ["React", "TypeScript", "Redux", "MUI", "Socket.IO", "ReactFlow"],
@@ -132,6 +151,7 @@ export const projects: Project[] = [
     title: "Linkentie",
     group: "addcomposites",
     category: "Networking · Addcomposites",
+    image: projectImages.Linkentie,
     description:
       "A business networking platform for professional profiles, connection matching, meeting scheduling, and real-time messaging.",
     stack: ["React", "Node.js", "PostgreSQL", "Socket.IO"],
@@ -140,6 +160,7 @@ export const projects: Project[] = [
     title: "Aaxel Platform",
     group: "addcomposites",
     category: "Business · Addcomposites",
+    image: projectImages["Aaxel Platform"],
     description:
       "A business management platform for project tracking, team collaboration, task management, and reporting.",
     stack: ["React", "TypeScript", "Node.js", "PostgreSQL"],
@@ -148,6 +169,7 @@ export const projects: Project[] = [
     title: "Task Management — Edgenroots",
     group: "addcomposites",
     category: "Operations · Addcomposites",
+    image: projectImages["Task Management"],
     description:
       "A team task management system for assignments, progress tracking, deadlines, and collaboration.",
     stack: ["React", "TypeScript", "Node.js", "MongoDB"],
@@ -187,6 +209,7 @@ export const projects: Project[] = [
     title: "Multi-Agent AI Interview Platform",
     group: "personal",
     category: "AI · Full stack",
+    image: projectImages.InterviewPrepAI,
     description:
       "An interview preparation platform that analyzes resumes, creates personalized mock interviews with multi-agent workflows, and turns responses into actionable feedback.",
     stack: [
@@ -204,9 +227,10 @@ export const projects: Project[] = [
   },
 
   {
-    title: " Personal AI Memory Action Assistant",
+    title: "Personal AI Memory Action Assistant",
     group: "personal",
     category: "AI · Full stack",
+    image: projectImages.MemoSphereAI,
     description:
       "A multimodal Personal AI Memory & Action Assistant that organizes photos, videos, documents, and voice recordings into connected memories, enabling users to search, recall personal information, and perform tasks through natural language or voice.",
     stack: [
@@ -237,6 +261,7 @@ export const projects: Project[] = [
     title: "Evolent - Mini Lovable",
     group: "personal",
     category: "Developer tool · AI",
+    image: projectImages.Evolent,
     description:
       "Mini-Lovable is an AI-powered app builder that turns natural-language ideas into software through an agent workflow.",
     stack: ["TypeScript", "Node.js"],
@@ -304,7 +329,7 @@ export const profile = {
   codeforces: "https://codeforces.com/profile/Sakshi2810",
   x: "https://x.com/Sakshij2810",
   resume:
-    "https://drive.google.com/file/d/1VnbzBpeMGY6aA8ZLbWGBiKxMJeOqyLf-/view",
+    "https://drive.google.com/file/d/1LxsQDIi7PX8TYuRztornmAyUvSnmFrgh/view",
 };
 
 export const experience = [

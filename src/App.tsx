@@ -692,7 +692,7 @@ export function App() {
               </div>
               <div className="relative order-1 min-h-72 overflow-hidden bg-[#111] sm:min-h-96 lg:order-2 lg:min-h-96">
                 <img
-                  className="absolute inset-0 size-full object-cover object-center"
+                  className="absolute inset-0 size-full object-contain object-center"
                   src={currentProject.image ?? defaultProjectImage}
                   alt={`${currentProject.title} project preview`}
                 />
