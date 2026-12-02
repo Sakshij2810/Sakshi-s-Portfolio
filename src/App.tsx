@@ -519,8 +519,8 @@ export function App() {
                   }}
                 >
                   <span className="text-xs md:text-sm">{item.company}</span>
-                  <span className="font-mono text-xs md:text-xs">
-                    {item.period.split(" — ")[0]}
+                  <span className="whitespace-nowrap font-mono text-xs md:text-xs">
+                    {item.period}
                   </span>
                 </button>
               ))}

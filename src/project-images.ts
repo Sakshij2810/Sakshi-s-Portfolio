@@ -14,7 +14,6 @@ import memoSphereImage from "./assets/projectsInfo/MemoSphereAI/Screenshot 2026-
 import rejouiceImage from "./assets/projectsInfo/REJOUICE/Screenshot 2024-06-06 at 15.03.10.png";
 import resinFlowImage from "./assets/projectsInfo/Resin-flow-simulator/Screenshot 2025-12-25 at 11.59.29.png";
 import rockworthImage from "./assets/projectsInfo/Rockworth/Screenshot 2025-12-25 at 12.03.13.png";
-import razorpayImage from "./assets/projectsInfo/razorpay/Screenshot 2024-06-06 at 14.52.57.png";
 import recycleCityImage from "./assets/projectsInfo/recycle-city/Screenshot 2025-12-25 at 12.15.30.png";
 import stackoverflowImage from "./assets/projectsInfo/stackoverflow/Screenshot 2024-06-06 at 15.02.02.png";
 import swarajRiseImage from "./assets/projectsInfo/SwarajRise/Screenshot 2025-12-25 at 11.55.16.png";
@@ -24,7 +23,7 @@ import wisteriaImage from "./assets/projectsInfo/wisteria/Screenshot 2025-12-25 
 import customizeOutfitImage from "./assets/projectsInfo/customize-outfit/Screenshot 2024-06-06 at 15.00.26.png";
 import linkentieImage from "./assets/projectsInfo/linkenite/Screenshot 2025-12-25 at 12.21.34.png";
 
-export const projectImages: Record<string, string> = {
+export const projectImages: Partial<Record<string, string>> = {
   Addcomposites: addcompositesImage,
   "Aaxel Platform": aaxelImage,
   "Addcomposites PM Tool": addcompositesPmToolImage,
@@ -41,7 +40,6 @@ export const projectImages: Record<string, string> = {
   MemoSphereAI: memoSphereImage,
   "3D T-Shirt Customizer": customizeOutfitImage,
   Rejouice: rejouiceImage,
-  "Razorpay Landing Clone": razorpayImage,
   "Recycle City Backoffice": recycleCityImage,
   "Resin Flow Simulator": resinFlowImage,
   "Rockworth Financial": rockworthImage,
